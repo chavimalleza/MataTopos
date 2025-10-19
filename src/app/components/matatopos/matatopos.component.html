@@ -1,0 +1,33 @@
+<div class="game-container">
+  <h1 class="game-title">🎯 Matatopos 🎯</h1>
+  
+  <div class="game-info">
+    <div class="score">Puntuación: <span class="score-value">{{ score }}</span></div>
+    
+    <div class="controls">
+      <button *ngIf="!gameActive" (click)="startGame()" class="btn btn-start">
+        Iniciar Juego
+      </button>
+      
+      <button *ngIf="gameActive" (click)="stopGame()" class="btn btn-stop">
+        Detener Juego
+      </button>
+    </div>
+  </div>
+
+  <div class="game-board">
+    <div *ngFor="let cell of [].constructor(totalCells); let i = index" 
+         class="cell" 
+         (click)="hitMole()">
+      <div *ngIf="isMoleVisible(i)" class="mole">
+        🐹
+      </div>
+    </div>
+  </div>
+
+  <div class="game-instructions">
+    <h3>Instrucciones:</h3>
+    <p>Haz clic en los topos (🐹) cuando aparezcan para ganar puntos.</p>
+    <p>¡Cada topo golpeado suma 1 punto!</p>
+  </div>
+</div>
